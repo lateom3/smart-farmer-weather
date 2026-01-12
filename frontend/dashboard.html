@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Farmer Dashboard</title>
+</head>
+<body>
+  <h2>Smart Farmer Dashboard</h2>
+
+  <button onclick="loadData()">Refresh</button>
+
+  <h3>Today's Weather</h3>
+  <pre id="weather"></pre>
+
+  <h3>Alerts</h3>
+  <pre id="alerts"></pre>
+
+  <script>
+    async function loadData() {
+      const token = localStorage.getItem("token");
+
+      if (!token) {
+  window.location = "login.html";
+}
+
+
+      const headers = {
+        "authorization": "Bearer " + token
+      };
+
+      const w = await fetch("http://127.0.0.1:8000/weather/today", { headers });
+      const weather = await w.json();
+      document.getElementById("weather").innerText = JSON.stringify(weather, null, 2);
+
+      const a = await fetch("http://127.0.0.1:8000/alerts", { headers });
+      const alerts = await a.json();
+      document.getElementById("alerts").innerText = JSON.stringify(alerts, null, 2);
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
